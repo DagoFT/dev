@@ -1,0 +1,13 @@
+name: Scheduled Cleanup
+
+on:
+  schedule:
+    - cron: '0 2 * * *'  # Se ejecuta todos los días a las 2 AM UTC
+  workflow_dispatch:
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run cleanup script
+        run: bash scripts/cleanup.sh
